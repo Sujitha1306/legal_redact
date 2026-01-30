@@ -1,0 +1,11 @@
+websockets
+cryptography
+numpy
+opencv-python-headless
+PyMuPDF
+easyocr
+# pyzbar  # Requires libzbar DLL on Windows - optional for QR code detection
+spacy
+mediapipe>=0.10.30
+protobuf==3.20.3
+python-dotenv

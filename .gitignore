@@ -1,0 +1,48 @@
+# Ignore virtual environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Ignore storage directories (contain sensitive data)
+redacted_storage/
+retrieved_storage/
+
+# Ignore logs
+*.log
+system.log
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore node modules
+node_modules/
+mcp/client/node_modules/
+
+# Ignore environment variables (may contain secrets)
+.env
+
+# Ignore test artifacts
+tests/__pycache__/
+*.pytest_cache/
+
+# Ignore build artifacts
+dist/
+build/
+*.egg-info/
+
+# Ignore Docker files (optional - keeping for reference)
+# Dockerfile
+# docker-compose.yml
+# entrypoint.sh

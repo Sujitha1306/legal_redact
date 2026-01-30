@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  redaction-system:
+    build: .
+    container_name: redact_container
+    ports:
+      - "8080:8080"  # Exposes the WebSocket server
+    volumes:
+      # Maps the folder on your Windows machine to the Docker container
+      # This ensures files persist even if you restart Docker
+      - ./redacted_storage:/app/redacted_storage
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped

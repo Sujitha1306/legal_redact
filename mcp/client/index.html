@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Redaction System</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #1e1e1e;
+            color: #eee;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .status {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            background: #333;
+        }
+
+        .connected {
+            background: #1e5a1e;
+        }
+
+        .disconnected {
+            background: #5a1e1e;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Secure Redaction System</h1>
+
+        <div id="connectionStatus" class="status disconnected">
+            WebSocket Status: Connecting...
+        </div>
+
+        <div id="content">
+            <div class="control-panel">
+                <h3>Select Case</h3>
+                <select id="caseSelect">
+                    <option value="" disabled selected>Loading cases...</option>
+                </select>
+                <button id="refreshCasesBtn">Refresh</button>
+
+                <div style="margin-top: 10px;">
+                    <input type="number" id="newCaseNumber" placeholder="Case number (e.g., 6)" min="1"
+                        style="width: 150px;">
+                    <button id="createCaseBtn">Create New Case</button>
+                </div>
+            </div>
+
+            <div class="control-panel" style="margin-top: 20px;">
+                <h3>Upload New File</h3>
+                <input type="file" id="fileInput" accept="image/png, image/jpeg, application/pdf">
+                <button id="uploadBtn" disabled>Redact & Secure</button>
+            </div>
+
+            <hr>
+
+            <div class="control-panel" id="retrievalSection" style="display:none; margin-top: 20px;">
+                <h3>Retrieve Files</h3>
+                <div id="fileList" style="border: 1px solid #444; padding: 10px; max-height: 200px; overflow-y: auto;">
+                    <!-- Files injected here -->
+                    <p style="color: #888;">No redacted files in this case.</p>
+                </div>
+
+                <div style="margin-top: 10px;">
+                    <label for="passwordInput">Decryption Password:</label>
+                    <input type="password" id="passwordInput" placeholder="Enter password">
+                </div>
+
+                <button id="retrieveBtn" style="margin-top: 10px;" disabled>Retrieve Selected</button>
+            </div>
+
+            <hr>
+
+            <div id="statusMessage">Waiting for action...</div>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+
+</html>
